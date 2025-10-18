@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" class="img-fluid rounded" alt="{{ producto.nombre }}">
+        {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+            <span class="text-muted">🖼️ Imagen no disponible</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ producto.nombre }}</h1>
+        <p class="h3 text-success">${{ producto.precio|floatformat:"0" }}</p>
+        
+        <div class="mb-3">
+            <strong>Stock disponible:</strong> 
+            {% if producto.stock > 0 %}
+                <span class="text-success">{{ producto.stock }} unidades</span>
+            {% else %}
+                <span class="text-danger">Agotado</span>
+            {% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <strong>Serie:</strong>
+            <span class="badge bg-primary">{{ producto.get_serie_anime_display }}</span>
+        </div>
+        
+        <div class="mb-3">
+            <strong>Descripción:</strong>
+            <p class="mt-2">{{ producto.descripcion }}</p>
+        </div>
+        
+        <!-- URL DIRECTA - SIN PROBLEMAS -->
+        <a href="/" class="btn btn-secondary">← Volver al Inicio</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <h1>🎌 Tienda Otaku</h1>
+    <p class="lead">Tienda de figuras Anime - One Piece, Naruto, Dragon Ball</p>
+    
+    <h2 class="mt-4">Productos Destacados</h2>
+    <div class="row">
+        {% for producto in productos %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span class="text-muted">🖼️ Sin imagen</span>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text text-success h5">${{ producto.precio|floatformat:"0" }}</p>
+                    <!-- URL DIRECTA - SIN PROBLEMAS -->
+                    <a href="/producto/{{ producto.id }}/" class="btn btn-primary btn-sm">Ver</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                <p>No hay productos. Agrega algunos desde el admin.</p>
+                <a href="/admin/" class="btn btn-success">Ir al Admin</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>⚓ One Piece</h5>
+                    <a href="/serie/onepiece/" class="btn btn-outline-primary">Ver productos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>🍥 Naruto</h5>
+                    <a href="/serie/naruto/" class="btn btn-outline-primary">Ver productos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>🐉 Dragon Ball</h5>
+                    <a href="/serie/dragonball/" class="btn btn-outline-primary">Ver productos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

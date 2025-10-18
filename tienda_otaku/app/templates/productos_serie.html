@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Productos de {{ serie_nombre }}</h1>
+<a href="/" class="btn btn-secondary mb-3">← Volver al Inicio</a>
+
+<div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 250px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                <span class="text-muted">🖼️ Sin imagen</span>
+            </div>
+            {% endif %}
+            
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text text-success h5">${{ producto.precio|floatformat:"0" }}</p>
+                <p class="card-text">
+                    <small class="text-muted">Stock: {{ producto.stock }}</small>
+                </p>
+                <!-- URL DIRECTA - SIN PROBLEMAS -->
+                <a href="/producto/{{ producto.id }}/" class="btn btn-primary">Ver Detalles</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <h4>No hay productos de {{ serie_nombre }}</h4>
+            <p>Ve al panel de administración para agregar productos.</p>
+            <a href="/admin/" class="btn btn-primary">Ir al Admin</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
